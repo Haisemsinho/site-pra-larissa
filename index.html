@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uma Surpresa para Você</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div id="step1" class="step active">
+    <h2>Olá, Você é a Larisca?</h2>
+    <img src="https://i.postimg.cc/LX8y5hK5/imagem-2026-02-19-171255408.png" class="emoji-img">
+    <div class="btn-container">
+      <button class="btn-sim" onclick="nextStep(2)">Sim</button>
+      <button class="btn-nao" onclick="showError()">Não</button>
+    </div>
+  </div>
+
+  <div id="stepError" class="step">
+    <h2>Mentira, responde direito OU SE NAO FOR ELA SAI DO SITE AGORA, SE NÃO VOU BOMBARDEAR SEU IP >:(</h2>
+    <img src="https://i.postimg.cc/Y9FxhFDk/imagem-2026-02-19-171643400.png" class="emoji-img">
+    <button class="btn-voltar" onclick="nextStep(1)">Voltar</button>
+  </div>
+
+  <div id="step2" class="step">
+    <h2>Em uma escala de Sim ou Não, você gosta de mim?</h2>
+    <img src="https://i.postimg.cc/kMFxzq0C/imagem-2026-02-19-171715102.png" class="emoji-img">
+    <div class="btn-container">
+      <button class="btn-sim" onclick="nextStep(3)">Sim</button>
+      <button id="btnNaoEscala" class="btn-nao" onclick="mudarTextoNao()">Não</button>
+    </div>
+  </div>
+
+  <div id="step3" class="step">
+    <h2>EBA, EU SABIA! :D <br> Você gostaria de receber uma surpresa???</h2>
+    <img src="https://i.postimg.cc/SKCX9G4H/imagem-2026-02-19-171814764.png" class="emoji-img">
+    <div class="btn-container">
+      <button class="btn-sim" onclick="nextStep(4)">Sim</button>
+      <button id="btnSurpresaNao" class="btn-nao" onclick="removerNao()">Não</button>
+    </div>
+  </div>
+
+  <div id="step4" class="step carta-step">
+    <div class="carta-container">
+      <div id="card">
+        <div class="heart" id="mainHeart"></div>
+      </div>
+      <div id="redFill"></div>
+    </div>
+  </div>
+
+  <div id="imageOverlay" aria-hidden="true">
+    <div id="rain"></div>
+    <div class="overlay-content">
+
+      <div class="final-image-wrap">
+        <img id="finalImage" src="https://i.postimg.cc/N0PZTZ80/White-Beige-and-Green-Illustrated-Aesthetic-Floral-Thank-You-Letter-A4.png" alt="Carta final" />
+      </div>
+
+      <button id="playerFab" class="player-fab" aria-label="Abrir player" type="button">
+        <img id="playerFabImg" src="https://singhimalaya.github.io/Codepen/assets/img/album-arts/1.jpg" alt="Capa do álbum">
+      </button>
+
+      <div id="musicPlayerPanel" class="music-player-panel" aria-hidden="true">
+        <div id="musicPlayer" class="music-player">
+          <div id="player">
+            <div id="player-track">
+              <div id="album-name"></div>
+              <div id="track-name"></div>
+              <div id="track-time">
+                <div id="current-time"></div>
+                <div id="track-length"></div>
+              </div>
+              <div id="seek-bar-container">
+                <div id="seek-time"></div>
+                <div id="s-hover"></div>
+                <div id="seek-bar"></div>
+              </div>
+            </div>
+
+            <div id="player-content">
+              <div id="album-art">
+                <img src="https://i.postimg.cc/zDS6Fdrr/imagem-2026-02-19-214925360.png" class="active" id="_1" />
+                <img src="https://i.postimg.cc/J4pF9G09/imagem-2026-02-19-214958744.png" id="_2" />
+                <img src="https://i.postimg.cc/YCJdHgH3/imagem-2026-02-19-215146287.png" id="_3" />
+                <img src="https://i.postimg.cc/Gh4Pm2zZ/imagem-2026-02-19-215517688.png" id="_4" />
+                <img src="https://i.postimg.cc/SKhcdGq4/imagem-2026-02-19-215551371.png" id="_5" />
+                <div id="buffer-box">Buffering ...</div>
+              </div>
+
+              <div id="player-controls">
+                <div class="control">
+                  <div class="button" id="play-previous">
+                    <img class="player-icon" src="icons/prev.png" alt="Anterior">
+                  </div>
+                </div>
+                <div class="control">
+                  <div class="button" id="play-pause-button">
+                    <img id="playPauseIcon" class="player-icon" src="icons/play.png" alt="Play/Pause">
+                  </div>
+                </div>
+                <div class="control">
+                  <div class="button" id="play-next">
+                    <img class="player-icon" src="icons/next.png" alt="Próxima">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

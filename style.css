@@ -1,0 +1,723 @@
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --white: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.25);
+  --softShadow: rgba(0, 0, 0, 0.18);
+  --text: rgba(255, 255, 255, 0.92);
+  --text2: rgba(255, 255, 255, 0.78);
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg1), var(--bg2));
+}
+
+/* =========================
+   STEPS
+========================= */
+.step {
+  position: absolute;
+  inset: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.45s ease;
+  padding: 24px 18px;
+}
+
+.step.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+h2 {
+  color: var(--text);
+  font-size: clamp(22px, 5vw, 34px);
+  margin: 0 0 16px 0;
+  text-shadow:
+    0 0 5px #ff3568,
+    0 0 15px #ffffff,
+    0 0 30px #000000;
+}
+
+.emoji-img {
+  width: 150px;
+  margin-bottom: 40px;
+}
+
+.btn-container {
+  margin-top: 18px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  border: 0;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-sim {
+  color: #fff;
+  background: linear-gradient(45deg, #ff6a86, #ff1e56);
+  box-shadow: 0 14px 34px rgba(255, 30, 86, 0.35);
+}
+.btn-nao {
+  color: #fff;
+  background: linear-gradient(45deg, #9e9e9e, #616161);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+.btn-voltar {
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 30px rgba(255, 14, 14, 0.16);
+}
+
+button:hover {
+  transform: translateY(-1px) scale(1.03);
+  filter: brightness(1.02);
+}
+
+/* =========================
+   STEP 4 - CARTA
+========================= */
+.carta-step {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe6ec, #ffffff);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.carta-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Envelope */
+#card {
+  width: 0;
+  height: 0;
+  border-top: 100px solid #e8f4f8;
+  border-right: 170px solid #c1e1ec;
+  border-bottom: 100px solid #d4ebf2;
+  border-left: 170px solid #c1e1ec;
+  box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+}
+
+/* Coração */
+.heart {
+  width: 40px;
+  height: 40px;
+  background-color: #ff1414;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  animation: heartbeat 1.4s infinite;
+  z-index: 4;
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-color: #ff1414;
+  border-radius: 50%;
+}
+
+.heart:before {
+  top: -20px;
+  left: 0;
+}
+.heart:after {
+  left: -20px;
+  top: 0;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  }
+  30% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1.3);
+  }
+}
+
+/* brilho/partículas */
+#imageOverlay::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.28) 2px,
+    transparent 2px
+  );
+  background-size: 42px 42px;
+  opacity: 0.22;
+  animation: sparkle 7s linear infinite;
+}
+
+#imageOverlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    900px 600px at 50% 10%,
+    rgba(255, 255, 255, 0.16),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+@keyframes sparkle {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-40px);
+  }
+}
+/* Fundo vermelho que expande */
+#redFill {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: #ff1414;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  transition:
+    width 2.5s ease,
+    height 2.5s ease;
+}
+
+#redFill.expand {
+  width: 250vmax;
+  height: 250vmax;
+}
+
+/* =========================
+   OVERLAY FINAL
+========================= */
+.card-frame {
+  position: relative;
+  display: inline-block;
+}
+
+#imageOverlay {
+  position: fixed;
+  inset: 0;
+  background: #ff1414;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+  z-index: 20;
+}
+
+#imageOverlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.overlay-content {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Área rolável da imagem */
+.final-image-wrap {
+  flex: 1;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+
+  /* ↓ menos espaço em cima e embaixo */
+  padding: 10px 10px 10px;
+
+  display: flex;
+  justify-content: center;
+
+  /* ↓ em vez de ficar “colada no topo”, deixa mais central */
+  align-items: center;
+
+  /* ↓ reserva espaço pro player ficar em cima sem empurrar demais */
+  padding-bottom: 140px;
+}
+
+/* Imagem maior no mobile */
+#finalImage {
+  width: min(96vw, 720px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  position: relative;
+  z-index: 2;
+  background: white;
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 0 25px rgba(255, 255, 255, 0.6),
+    0 0 60px rgba(255, 255, 255, 0.35),
+    0 16px 40px rgba(255, 255, 255, 0.25);
+}
+
+.final-image-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* AGORA NÃO SAI PRA FORA */
+  border-radius: 18px;
+  padding: 3px;
+
+  background: linear-gradient(
+    120deg,
+    transparent 40%,
+    rgba(255, 255, 255, 1) 50%,
+    transparent 60%
+  );
+  background-size: 250% 250%;
+  animation: neonPass 1.6s linear infinite;
+
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 1;
+}
+/* =========================
+   BOTÃO FLUTUANTE (DRAGGABLE)
+========================= */
+.player-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 100px solid #e8f4f8;
+  z-index: 60;
+
+  display: grid;
+  place-items: center;
+
+  /* botão não herdar estilos de button do site */
+  min-width: 0;
+}
+
+.player-fab img {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  display: block;
+  object-fit: cover;
+}
+
+/* =========================
+   PAINEL DO PLAYER (abre/fecha)
+========================= */
+.music-player-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+
+  transform: translateY(120%);
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.music-player-panel.open {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* =========================
+   PLAYER (isolado dentro #musicPlayer)
+========================= */
+#musicPlayer * {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#musicPlayer *:focus {
+  outline: none;
+}
+
+#musicPlayer #player {
+  width: min(430px, 92vw);
+  height: 104px;
+  position: relative;
+}
+
+#musicPlayer #player-track {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  left: 12px;
+  padding: 12px 16px 10px 160px;
+  background-color: rgba(37, 37, 37, 0.5);
+  box-shadow: 0 18px 40px rgba(255, 255, 255, 0.5);
+  border-radius: 15px 15px 0 0;
+  transition: 0.25s ease top;
+  z-index: 1;
+}
+#musicPlayer #player-track.active {
+  top: -88px;
+}
+
+#musicPlayer #album-name {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+}
+#musicPlayer #track-name {
+  color: #acaebd;
+  font-size: 12px;
+  margin: 2px 0 10px 0;
+}
+
+#musicPlayer #track-time {
+  height: 12px;
+  margin-bottom: 3px;
+  overflow: hidden;
+}
+#musicPlayer #current-time {
+  float: left;
+}
+#musicPlayer #track-length {
+  float: right;
+}
+
+#musicPlayer #current-time,
+#musicPlayer #track-length {
+  color: transparent;
+  font-size: 11px;
+  background-color: rgba(37, 37, 37, 0.5);
+  border-radius: 10px;
+  transition: 0.25s ease all;
+}
+#musicPlayer #track-time.active #current-time,
+#musicPlayer #track-time.active #track-length {
+  color: #f86d92;
+  background-color: transparent;
+}
+
+#musicPlayer #seek-bar-container,
+#musicPlayer #seek-bar {
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+}
+#musicPlayer #seek-bar-container {
+  background-color: #ffe8ee;
+  cursor: pointer;
+}
+#musicPlayer #seek-time {
+  position: absolute;
+  top: -29px;
+  color: #fff;
+  font-size: 12px;
+  white-space: pre;
+  padding: 5px 6px;
+  border-radius: 4px;
+  display: none;
+}
+#musicPlayer #s-hover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0.2;
+  z-index: 2;
+}
+#musicPlayer #seek-time,
+#musicPlayer #s-hover {
+  background-color: #3b3d50;
+}
+
+#musicPlayer #seek-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background-color: #fd6d94;
+  transition: 0.2s ease width;
+  z-index: 1;
+}
+
+#musicPlayer #player-content {
+  position: relative;
+  height: 100%;
+  background-color: rgb(23, 23, 23);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(255, 255, 255, 0.5);
+  z-index: 2;
+}
+
+#musicPlayer #album-art {
+  position: absolute;
+  top: -34px;
+  width: 96px;
+  height: 96px;
+  margin-left: 18px;
+  transition: 0.25s ease all;
+  box-shadow: 0 0 0 8px #fff;
+  border-radius: 50%;
+  overflow: hidden;
+}
+#musicPlayer #album-art.active {
+  top: -48px;
+  box-shadow:
+    0 0 0 4px #fff7f7,
+    0 22px 40px -14px rgba(0, 0, 0, 0.25);
+}
+
+#musicPlayer #album-art:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px auto 0 auto;
+  background-color: #d6dee7;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #fff;
+  z-index: 2;
+}
+
+#musicPlayer #album-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: -1;
+}
+#musicPlayer #album-art img.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+#musicPlayer #album-art.active img.active {
+  z-index: 1;
+  animation: rotateAlbumArt 3s linear 0s infinite forwards;
+}
+@keyframes rotateAlbumArt {
+  0% {
+    transform: rotateZ(0);
+  }
+  100% {
+    transform: rotateZ(360deg);
+  }
+}
+
+#musicPlayer #buffer-box {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 13px;
+  color: #1f1f1f;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1;
+  padding: 6px;
+  margin: -12px auto 0 auto;
+  background-color: rgba(255, 255, 255, 0.19);
+  opacity: 0;
+  z-index: 2;
+}
+#musicPlayer #album-art img,
+#musicPlayer #buffer-box {
+  transition: 0.1s linear all;
+}
+
+#musicPlayer #album-art.buffering img {
+  opacity: 0.25;
+}
+#musicPlayer #album-art.buffering img.active {
+  opacity: 0.8;
+  filter: blur(2px);
+}
+#musicPlayer #album-art.buffering #buffer-box {
+  opacity: 1;
+}
+
+#musicPlayer #player-controls {
+  width: 220px;
+  height: 100%;
+  margin: 0 10px 0 126px;
+  float: right;
+  overflow: hidden;
+}
+
+#musicPlayer .control {
+  width: 33.333%;
+  float: left;
+  padding: 14px 0;
+}
+
+#musicPlayer .button {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#musicPlayer .player-icon {
+  width: 20px; /* controla tamanho real do ícone */
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+#musicPlayer .button,
+#musicPlayer .player-icon {
+  transition: 0.2s ease all;
+}
+
+#musicPlayer .button:hover {
+  background-color: #d6d6de;
+  filter: drop-shadow(0 0 8px #ff6a86);
+}
+#musicPlayer .button:hover i {
+  color: #fff;
+}
+
+@media (max-width: 360px) {
+  #musicPlayer #player {
+    width: 94vw;
+    height: 102px;
+  }
+  #musicPlayer #player-track {
+    padding-left: 140px;
+  }
+  #musicPlayer #album-art {
+    width: 88px;
+    height: 88px;
+    top: -30px;
+  }
+  #musicPlayer #album-art.active {
+    top: -44px;
+  }
+  #musicPlayer #player-controls {
+    width: 210px;
+    margin-left: 118px;
+  }
+  #musicPlayer .button {
+    padding: 20px;
+  }
+  #musicPlayer .player-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+#rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1; /* atrás da carta */
+}
+
+.raindrop {
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0)
+  );
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: drop linear infinite;
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-10vh);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
